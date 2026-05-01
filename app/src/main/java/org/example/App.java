@@ -4,11 +4,26 @@
 package org.example;
 
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
-
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+
+        Link<String> gold = new Link<>("Gold");
+        Link<String> silver = new Link<>("Silver");
+        Link<String> bronze = new Link<>("Bronze");
+
+        Node<String> first = new Node<>(gold);
+        Node<String> second = new Node<>(silver);
+        Node<String> third = new Node<>(bronze);
+
+        first.setNext(second);
+        second.setNext(third);
+
+        System.out.println("Traversing Linked List:");
+        Node<String> current = first;
+        while (current != null) {
+
+            System.out.println("Node Material: " + current.getData().getMaterial());
+
+            current = current.next();
+        }
     }
 }
